@@ -32,7 +32,8 @@ RED_D  = "#ff5f57"   # traffic light
 YEL_D  = "#febc2e"   # traffic light
 
 W = 760    # window width (profile content column)
-LH = 30    # line height for 17px monospace
+LH = 30
+BASE_Y = 70   # baseline of the first content line    # line height for 17px monospace
 PADX = 30  # inner left padding
 
 
@@ -45,8 +46,13 @@ def window(title: str, rows: list[tuple[list[tuple[str, str, bool]], int]]) -> s
 
     rows: (segments, gap_before_px); segments = [(text, color, bold), ...]
     """
-    body_h = 12 + sum(LH for _, _ in rows) + max(g for _, g in rows) if rows else 30
-    H = int(48 + body_h + 6)
+    if rows:
+        first_y, y = BASE_Y, BASE_Y
+        for i in range(1, len(rows)):
+            y += max(rows[i][1], LH)
+    else:
+        y = BASE_Y + LH
+    H = int(y + 26)
 
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" '
@@ -60,14 +66,15 @@ def window(title: str, rows: list[tuple[list[tuple[str, str, bool]], int]]) -> s
         f'font-size="13" fill="{DIM}">{esc(title)}</text>',
     ]
 
-    y = 52.0
-    for segs, gap in rows:
-        y += gap
+    cur = BASE_Y
+    for i, (segs, gap) in enumerate(rows):
+        if i > 0:
+            cur += max(gap, LH)
         tspans = ""
         for text, color, bold in segs:
             wt = ' font-weight="bold"' if bold else ""
             tspans += f'<tspan fill="{color}"{wt}>{esc(text)}</tspan>'
-        parts.append(f'  <text x="{PADX}" y="{y:.0f}" font-family="{MONO}" '
+        parts.append(f'  <text x="{PADX}" y="{cur:.0f}" font-family="{MONO}" '
                      f'xml:space="preserve" font-size="17">{tspans}</text>')
 
     parts.append("</svg>")
@@ -99,7 +106,7 @@ def terminal() -> str:
 
 
 # ---------------------------------------------------------------- profile ---
-def row_label(label: str, text: str, gap: int = 10) -> tuple[list[tuple[str, str, bool]], int]:
+def row_label(label: str, text: str, gap: int = 6) -> tuple[list[tuple[str, str, bool]], int]:
     return (
         [("> ", DIM, False), (" " + label.ljust(14), BLUE, True), (text, TXT, False)],
         gap,
