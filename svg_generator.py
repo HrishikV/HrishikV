@@ -37,7 +37,7 @@ PADX = 30  # inner left padding
 
 
 def esc(s: str) -> str:
-    return html.escape(s, quote=False)
+    return html.escape(s, quote=False).replace(" ", "\u00a0")
 
 
 def window(title: str, rows: list[tuple[list[tuple[str, str, bool]], int]]) -> str:
@@ -68,7 +68,7 @@ def window(title: str, rows: list[tuple[list[tuple[str, str, bool]], int]]) -> s
             wt = ' font-weight="bold"' if bold else ""
             tspans += f'<tspan fill="{color}"{wt}>{esc(text)}</tspan>'
         parts.append(f'  <text x="{PADX}" y="{y:.0f}" font-family="{MONO}" '
-                     f'font-size="17">{tspans}</text>')
+                     f'xml:space="preserve" font-size="17">{tspans}</text>')
 
     parts.append("</svg>")
     return "\n".join(parts)
