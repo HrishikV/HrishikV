@@ -18,6 +18,6 @@
 
 ![activity window](https://github.com/HrishikV/HrishikV/raw/main/activity.svg)
 
-![commits](https://img.shields.io/github/commits/HrishikV/cloud_services/main?label=cloud_services%20commits&style=flat-square&color=3fb950) ![forks](https://img.shields.io/github/forks/HrishikV/cloud_services?label=forks&style=flat-square)
+![commits this month](https://img.shields.io/github/commit-activity/m/HrishikV/cloud_services?label=cloud_services%20this%20month&style=flat-square&color=3fb950) ![last commit](https://img.shields.io/github/last-commit/HrishikV/cloud_services/main?label=last%20commit&style=flat-square)
 
 <p align="center"><sub>this profile is served from a homelab - DNS filtered by Pi-hole, TLS terminated locally</sub></p>
