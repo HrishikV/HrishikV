@@ -14,7 +14,7 @@
 | 🔭 Currently | self-hosting everything; writing Rust async code by night |
 | 🌱 Learning | Tokio internals, Flutter 3.x platform channels |
 | ☕ Ask me about | Docker Compose stacks, Pi-hole DNS, WireGuard, LLM eval pipelines |
-| ⚡ Fun fact | my homelab runs on a `*.dedyn.io` wildcard I configured in dnsmasq myself |
+| ⚡ Fun fact | my whole LAN's DNS is filtered by a Pi-hole I run at home — including my own queries |
 
 ## `~$ ls ./stack`
 
