@@ -54,6 +54,7 @@ def window(title: str, rows: list[tuple[list[tuple[str, str, bool]], int]]) -> s
         y = BASE_Y + LH
     H = int(y + 26)
 
+    _check_width(rows)
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" '
         f'viewBox="0 0 {W} {H}" xml:space="preserve" role="img">',
@@ -80,6 +81,13 @@ def window(title: str, rows: list[tuple[list[tuple[str, str, bool]], int]]) -> s
     parts.append("</svg>")
     return "\n".join(parts)
 
+
+def _check_width(rows):
+    MAXC = 73  # ~730px at rendered monospace advance; window inner width ~714-730px
+    for segs, _ in rows:
+        n = sum(len(t) for t, _, _ in segs)
+        if n > MAXC:
+            raise ValueError(f"line too wide ({n} chars): {''.join(t for t,_,_ in segs)!r}")
 
 def prompt_row(cmd: str = "") -> tuple[list[tuple[str, str, bool]], int]:
     segs = [("$", GREEN, True)]
@@ -119,9 +127,9 @@ def profile() -> str:
                           "self-hosting everything; writing Rust async by night", 24))
     rows.append(row_label("Learning", "Tokio internals, Flutter platform channels"))
     rows.append(row_label("Ask me about",
-                          "Docker Compose stacks, Pi-hole DNS, WireGuard, LLM evals"))
+                          "Docker Compose, Pi-hole DNS, WireGuard, LLM evals"))
     rows.append(row_label("Fun fact",
-                          "my LAN's DNS is filtered by a Pi-hole I run - even my own queries", 18))
+                          "Pi-hole filters DNS for my whole LAN - even me", 18))
     return window("zsh \u2014 ./profile", rows)
 
 
@@ -134,7 +142,9 @@ def stack() -> str:
     rows = [prompt_row("ls ./stack")]
     rows.append(row_dir("languages/", "rust  dart  python  bash", 20))
     rows.append(row_dir("infra/", "docker-compose  nginx-proxy-manager  pi-hole  wireguard"))
-    rows.append(row_dir("selfhosted/", "nextcloud  jellyfin  trilium  qbittorrent  rarr-stack  airflow"))
+    rows.append(row_dir("selfhosted/", "nextcloud  jellyfin  trilium"))
+    rows.append(([(" " * 15, DIM, False), ("qbittorrent", TXT, False), ("   ", DIM, False),
+                ("rarr-stack", TXT, False), ("  ", DIM, False), ("airflow", TXT, False)], 0))
     rows.append(row_dir("data_ml/", "llmops  evals  feature-pipelines  kaggle-notebooks", 16))
     return window("zsh \u2014 ls ./stack", rows)
 
