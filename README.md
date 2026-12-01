@@ -2,7 +2,7 @@
 
 
 
-## `~$ ./profile`
+## Profile
 
 | | |
 |---|---|
@@ -11,7 +11,7 @@
 | ☕ Ask me about | Docker Compose stacks, Pi-hole DNS, WireGuard, LLM eval pipelines |
 | ⚡ Fun fact | my whole LAN's DNS is filtered by a Pi-hole I run at home — including my own queries |
 
-## `~$ ls ./stack`
+## Stack
 
 ```
 languages/   rust  dart  python  bash
@@ -20,7 +20,7 @@ selfhosted/  nextcloud  jellyfin  trilium-notes  qbittorrent  rarr-stack  airflo
 data_ml/     llmops  evals  feature-pipelines  kaggle-notebooks
 ```
 
-## `~$ git clone featured`
+## Featured Project
 
 ### [cloud_services](https://github.com/HrishikV/cloud_services)
 
@@ -38,7 +38,7 @@ $ docker compose -f cloud_services up -d
 
 **[→ read the architecture docs](https://github.com/HrishikV/cloud_services/blob/main/ARCHITECTURE.md)** — C4 context + container diagrams, DNS flow, threat model.
 
-## `~$ ./activity`
+## Activity
 
 ![HrishikV commits](https://img.shields.io/github/commits/HrishikV/cloud_services/main?label=cloud_services%20commits&style=flat-square&color=3fb950)  ![forks](https://img.shields.io/github/forks/HrishikV/cloud_services?label=forks&style=flat-square)
 
