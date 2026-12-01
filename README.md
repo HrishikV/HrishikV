@@ -1,11 +1,6 @@
-```bash
-┌──────────────────────────────────────────────┐
-│  HrishikV                                   │
-│  $ whoami                                   │
-│  > Homelab tinkerer · Rust · Flutter · Linux │
-│    AI/ML enthusiast — LLMops & Data Eng.     │
-└──────────────────────────────────────────────┘
-```
+![terminal](https://github.com/HrishikV/HrishikV/raw/main/terminal.svg)
+
+
 
 ## `~$ ./profile`
 
@@ -45,13 +40,6 @@ $ docker compose -f cloud_services up -d
 
 ## `~$ ./activity`
 
-<p align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=HrishikV&show_icons=true&hide_border=true" alt="GitHub stats" />
-</p>
-<p align="center">
-  <a href="https://github.com/anuraghazra/github-readme-stats">
-    <img src="https://github-readme-stats.vercel.app/api/top-langs?username=HrishikV&layout=compact&hide_border=true" alt="Top languages" />
-  </a>
-</p>
+![HrishikV commits](https://img.shields.io/github/commits/HrishikV/cloud_services/main?label=cloud_services%20commits&style=flat-square&color=3fb950)  ![forks](https://img.shields.io/github/forks/HrishikV/cloud_services?label=forks&style=flat-square)
 
 <p align="center"><sub>this profile is served from a homelab — DNS filtered by Pi-hole, TLS terminated locally 🐧</sub></p>
